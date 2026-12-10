@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Appli de révision d'anglais</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="table">
+    <header class="entete">
+      <div class="marque">
+        <svg viewBox="0 0 30 22" aria-hidden="true">
+          <circle cx="10" cy="11" r="9" fill="#e4472f" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="20" cy="11" r="9" fill="#2f5bd3" stroke="currentColor" stroke-width="1.6" fill-opacity="0.9"/>
+        </svg>
+        <span>Révision d'anglais</span>
+        <span class="niveau">B1</span>
+      </div>
+      <h1>Trouve le point commun</h1>
+      <p class="consigne">
+        Trouve l'icône que ta carte partage avec la carte du milieu, puis clique sur le bon mot anglais parmi les 5 propositions.
+        Le plus rapide valide le point !
+      </p>
+    </header>
+
+    <div class="tableau" aria-live="polite">
+      <span class="puce">Manche <strong id="manche">1/10</strong></span>
+      <span class="puce"><span class="pastille rouge" aria-hidden="true"></span>Joueur 1 <strong id="score-j1">0</strong></span>
+      <span class="puce"><span class="pastille bleue" aria-hidden="true"></span>Joueur 2 <strong id="score-j2">0</strong></span>
+    </div>
+
+    <section id="problemes" class="problemes" role="alert" hidden>
+      <p>À corriger dans donnees.js ou le dossier images/ :</p>
+      <ul></ul>
+    </section>
+
+    <main class="plateau">
+      <section class="zone zone-milieu" aria-labelledby="titre-milieu">
+        <h2 id="titre-milieu">Carte du milieu</h2>
+        <div class="carte carte-milieu" id="carte-milieu"></div>
+      </section>
+
+      <section class="zone zone-j1" aria-labelledby="titre-j1">
+        <h2 id="titre-j1"><span class="pastille rouge" aria-hidden="true"></span>Joueur 1</h2>
+        <div class="carte carte-j1" id="carte-j1"></div>
+        <div class="propositions" id="propositions-j1" role="group" aria-label="5 propositions de mots pour Joueur 1"></div>
+        <p class="retour" id="retour-j1" aria-live="polite"></p>
+      </section>
+
+      <section class="zone zone-j2" aria-labelledby="titre-j2">
+        <h2 id="titre-j2"><span class="pastille bleue" aria-hidden="true"></span>Joueur 2</h2>
+        <div class="carte carte-j2" id="carte-j2"></div>
+        <div class="propositions" id="propositions-j2" role="group" aria-label="5 propositions de mots pour Joueur 2"></div>
+        <p class="retour" id="retour-j2" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <p class="message" id="message" aria-live="polite"></p>
+
+    <footer class="commandes">
+      <button id="suivante" class="bouton" type="button" hidden>Manche suivante</button>
+      <button id="nouvelle-partie" class="bouton secondaire" type="button">Nouvelle partie</button>
+    </footer>
+  </div>
+
+  <section id="fin" class="fin" role="dialog" aria-modal="true" aria-labelledby="titre-fin" hidden>
+    <div class="fin-carte">
+      <h2 id="titre-fin">Partie terminée</h2>
+      <p id="resultat"></p>
+      <button id="rejouer" class="bouton" type="button">Rejouer</button>
+    </div>
+  </section>
+
+  <script src="donnees.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
