@@ -1,13 +1,88 @@
-// ===== T06 – Afficher deux cartes à l'écran =====
-// La carte 1 montre des images, la carte 2 des mots anglais.
-// Les deux cartes ont exactement un élément en commun : l'image de l'un correspond au mot de l'autre.
+// ===== Le jeu : une carte au milieu, une carte par joueur =====
+// Chaque carte de joueur a exactement une image en commun avec la carte du milieu.
+// Le premier joueur qui écrit le bon mot anglais gagne la manche.
+
+const NIVEAUX = ["debutant", "intermediaire", "avance"];
+const ELEMENTS_PAR_CARTE = 4;
+const JOUEURS = ["j1", "j2"];
+const NOMS = { j1: "Joueur 1", j2: "Joueur 2" };
+
+const parId = new Map();
+const problemesAffiches = new Set();
 
 const etat = {
-  cartes: [],
-  choix: { image: null, mot: null },
+  manche: 1,
+  scores: { j1: 0, j2: 0 },
+  cartes: { milieu: [], j1: [], j2: [] },
+  reponses: { j1: null, j2: null },
+  mancheFinie: false,
 };
 
-// Mélange une copie de la liste (algorithme de Fisher-Yates).
+const $ = (id) => document.getElementById(id);
+
+// ----- Vérification des données de donnees.js -----
+
+function elementsCommuns(carteA, carteB) {
+  return carteA.filter((id) => carteB.includes(id));
+}
+
+function verifierDonnees() {
+  const problemes = [];
+
+  VOCABULAIRE.forEach((entree, i) => {
+    const ligne = `Vocabulaire, ligne ${i + 1}`;
+    if (!entree.id || typeof entree.id !== "string" || /\s/.test(entree.id)) {
+      problemes.push(`${ligne} : « id » manquant ou avec des espaces.`);
+      return;
+    }
+    if (parId.has(entree.id)) problemes.push(`${ligne} : l'id « ${entree.id} » existe déjà.`);
+    if (!entree.mot) problemes.push(`${ligne} (${entree.id}) : « mot » manquant.`);
+    if (!entree.traduction) problemes.push(`${ligne} (${entree.id}) : « traduction » manquante.`);
+    if (!NIVEAUX.includes(entree.niveau)) {
+      problemes.push(`${ligne} (${entree.id}) : « niveau » doit être ${NIVEAUX.join(", ")}.`);
+    }
+    if (!entree.image && !entree.emoji) {
+      problemes.push(`${ligne} (${entree.id}) : il faut une « image » ou un « emoji ».`);
+    }
+    parId.set(entree.id, entree);
+  });
+
+  if (CARTES.length < 3) problemes.push("Il faut au moins 3 cartes dans le paquet.");
+
+  CARTES.forEach((carte, i) => {
+    const nom = `Carte ${i + 1}`;
+    if (carte.length !== ELEMENTS_PAR_CARTE) {
+      problemes.push(`${nom} : ${carte.length} éléments au lieu de ${ELEMENTS_PAR_CARTE}.`);
+    }
+    if (new Set(carte).size !== carte.length) problemes.push(`${nom} : un élément est en double.`);
+    carte.forEach((id) => {
+      if (!parId.has(id)) problemes.push(`${nom} : « ${id} » n'est pas dans le vocabulaire.`);
+    });
+  });
+
+  // Règle du jeu : deux cartes du paquet ont toujours exactement un élément en commun.
+  for (let i = 0; i < CARTES.length; i++) {
+    for (let j = i + 1; j < CARTES.length; j++) {
+      const n = elementsCommuns(CARTES[i], CARTES[j]).length;
+      if (n !== 1) problemes.push(`Cartes ${i + 1} et ${j + 1} : ${n} éléments en commun au lieu de 1.`);
+    }
+  }
+
+  return problemes;
+}
+
+function afficherProbleme(message) {
+  if (problemesAffiches.has(message)) return;
+  problemesAffiches.add(message);
+  console.warn(message);
+  const item = document.createElement("li");
+  item.textContent = message;
+  $("problemes").querySelector("ul").append(item);
+  $("problemes").hidden = false;
+}
+
+// ----- Outils -----
+
 function melanger(liste) {
   const copie = [...liste];
   for (let i = copie.length - 1; i > 0; i--) {
@@ -17,87 +92,194 @@ function melanger(liste) {
   return copie;
 }
 
-function elementsCommuns(carteA, carteB) {
-  return carteA.filter((id) => carteB.includes(id));
+function auHasard(min, max) {
+  return min + Math.random() * (max - min);
 }
 
-// Tire deux cartes au hasard dans le paquet et mélange l'ordre de leurs éléments.
-// Fonctionne avec 2 cartes (sprint 1) comme avec les 13 cartes de T05.
-function tirerDeuxCartes(paquet) {
-  if (paquet.length < 2) {
-    throw new Error("Il faut au moins deux cartes dans le paquet.");
-  }
-  const [carteA, carteB] = melanger(paquet);
-  const communs = elementsCommuns(carteA, carteB);
-  if (communs.length !== 1) {
-    throw new Error(
-      `Deux cartes doivent avoir exactement 1 élément en commun (trouvé : ${communs.length}).`
-    );
-  }
-  return [melanger(carteA), melanger(carteB)];
+// Compare une réponse au mot attendu sans tenir compte des majuscules, des accents,
+// des espaces en trop ni d'un article au début (« the cat », « a cat »).
+function normaliser(texte) {
+  return texte
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .trim()
+    .replace(/\s+/g, " ")
+    .replace(/^(the|a|an) /, "");
 }
 
-function creerElement(id, type) {
-  const entree = VOCABULAIRE[id];
-  if (!entree) {
-    throw new Error(`Élément absent du vocabulaire : ${id}`);
-  }
+// ----- Affichage des cartes -----
 
-  const bouton = document.createElement("button");
-  bouton.type = "button";
-  bouton.className = `element ${type}`;
-  bouton.dataset.id = id;
-  bouton.setAttribute("aria-pressed", "false");
+// Emplacements des 4 éléments sur une carte ronde (centre, en % de la carte).
+const EMPLACEMENTS = [
+  [32, 33],
+  [68, 32],
+  [33, 67],
+  [67, 67],
+];
 
-  if (type === "image") {
-    bouton.textContent = entree.image;
-    bouton.setAttribute("aria-label", `Image : ${entree.traduction}`);
-    // Petite rotation au hasard, comme sur un vrai jeu de cartes.
-    const rotation = Math.round(Math.random() * 24 - 12);
-    bouton.style.setProperty("--rotation", `${rotation}deg`);
-  } else {
-    bouton.textContent = entree.mot;
-    bouton.lang = "en";
-  }
+function contenuImage(entree) {
+  const repli = () => document.createTextNode(entree.emoji || "❓");
+  if (!entree.image) return repli();
 
-  bouton.addEventListener("click", () => choisir(type, id, bouton));
-  return bouton;
-}
-
-function afficherCarte(conteneur, carte, type) {
-  conteneur.replaceChildren(...carte.map((id) => creerElement(id, type)));
-}
-
-function choisir(type, id, bouton) {
-  bouton.parentElement.querySelectorAll(".element").forEach((autre) => {
-    const estChoisi = autre === bouton;
-    autre.classList.toggle("selectionne", estChoisi);
-    autre.setAttribute("aria-pressed", String(estChoisi));
+  const img = document.createElement("img");
+  img.src = entree.image;
+  img.alt = "";
+  img.draggable = false;
+  img.addEventListener("error", () => {
+    img.replaceWith(repli());
+    afficherProbleme(`Image introuvable pour « ${entree.id} » : ${entree.image}`);
   });
-  etat.choix[type] = id;
-  mettreAJourSelection();
-
-  // T07 : quand une image ET un mot sont choisis, vérifier la réponse ici.
+  return img;
 }
 
-function mettreAJourSelection() {
-  const { image, mot } = etat.choix;
-  const zone = document.getElementById("selection");
-  const morceaux = [];
-  if (image) morceaux.push(VOCABULAIRE[image].image);
-  if (mot) morceaux.push(VOCABULAIRE[mot].mot);
-  zone.textContent = morceaux.length
-    ? `Ta sélection : ${morceaux.join(" + ")}`
-    : "Touche une image, puis le mot anglais qui lui correspond.";
+function creerElement(id, emplacement) {
+  const entree = parId.get(id);
+  const element = document.createElement("span");
+  element.className = "element";
+  element.dataset.id = id;
+  element.setAttribute("role", "img");
+  element.setAttribute("aria-label", entree.traduction);
+  element.append(contenuImage(entree));
+
+  // Position, angle et taille légèrement au hasard, comme sur une vraie carte imprimée.
+  const [x, y] = emplacement;
+  element.style.setProperty("--x", `${(x + auHasard(-2.5, 2.5)).toFixed(1)}%`);
+  element.style.setProperty("--y", `${(y + auHasard(-2.5, 2.5)).toFixed(1)}%`);
+  element.style.setProperty("--r", `${Math.round(auHasard(-18, 18))}deg`);
+  element.style.setProperty("--s", auHasard(0.86, 1.06).toFixed(2));
+  return element;
 }
 
-function nouvelleDonne() {
-  etat.cartes = tirerDeuxCartes(CARTES);
-  etat.choix = { image: null, mot: null };
-  afficherCarte(document.getElementById("carte-images"), etat.cartes[0], "image");
-  afficherCarte(document.getElementById("carte-mots"), etat.cartes[1], "mot");
-  mettreAJourSelection();
+function afficherCarte(conteneur, carte) {
+  const emplacements = melanger(EMPLACEMENTS);
+  conteneur.replaceChildren(...carte.map((id, rang) => creerElement(id, emplacements[rang])));
+  conteneur.classList.remove("distribue");
+  void conteneur.offsetWidth;
+  conteneur.classList.add("distribue");
 }
 
-document.getElementById("melanger").addEventListener("click", nouvelleDonne);
-nouvelleDonne();
+function surligner(joueur) {
+  const id = etat.reponses[joueur];
+  for (const carte of [`carte-${joueur}`, "carte-milieu"]) {
+    $(carte).querySelector(`[data-id="${id}"]`)?.classList.add(`trouve-${joueur}`);
+  }
+}
+
+// ----- Déroulement d'une partie -----
+
+function mettreAJourTableau() {
+  $("manche").textContent = `${etat.manche}/${PARTIE.manches}`;
+  $("score-j1").textContent = etat.scores.j1;
+  $("score-j2").textContent = etat.scores.j2;
+}
+
+function distribuer() {
+  const [milieu, carteJ1, carteJ2] = melanger(CARTES);
+  etat.cartes = { milieu, j1: carteJ1, j2: carteJ2 };
+  etat.reponses = {
+    j1: elementsCommuns(carteJ1, milieu)[0],
+    j2: elementsCommuns(carteJ2, milieu)[0],
+  };
+  etat.mancheFinie = false;
+
+  afficherCarte($("carte-milieu"), milieu);
+  afficherCarte($("carte-j1"), carteJ1);
+  afficherCarte($("carte-j2"), carteJ2);
+
+  for (const joueur of JOUEURS) {
+    const champ = $(`reponse-${joueur}`);
+    champ.value = "";
+    champ.disabled = false;
+    champ.classList.remove("faux");
+    $(`ok-${joueur}`).disabled = false;
+    $(`retour-${joueur}`).textContent = "";
+  }
+  $("message").textContent = "";
+  $("montrer").textContent = "Montrer la réponse";
+  mettreAJourTableau();
+}
+
+function terminerManche(texte) {
+  etat.mancheFinie = true;
+  for (const joueur of JOUEURS) {
+    $(`reponse-${joueur}`).disabled = true;
+    $(`ok-${joueur}`).disabled = true;
+  }
+  $("message").textContent = texte;
+  $("montrer").textContent = etat.manche >= PARTIE.manches ? "Voir le résultat" : "Manche suivante";
+  mettreAJourTableau();
+}
+
+function valider(joueur) {
+  if (etat.mancheFinie) return;
+  const champ = $(`reponse-${joueur}`);
+  const essai = normaliser(champ.value);
+  if (!essai) return;
+
+  const attendu = parId.get(etat.reponses[joueur]);
+  if (essai === normaliser(attendu.mot)) {
+    etat.scores[joueur] += 1;
+    surligner(joueur);
+    $(`retour-${joueur}`).textContent = "Bravo !";
+    terminerManche(`${NOMS[joueur]} gagne la manche : « ${attendu.mot} » (${attendu.traduction}).`);
+  } else {
+    champ.classList.remove("faux");
+    void champ.offsetWidth;
+    champ.classList.add("faux");
+    $(`retour-${joueur}`).textContent = "Ce n'est pas ça, essaie encore.";
+    champ.select();
+  }
+}
+
+function montrerOuContinuer() {
+  if (!etat.mancheFinie) {
+    JOUEURS.forEach(surligner);
+    const [a, b] = JOUEURS.map((j) => parId.get(etat.reponses[j]));
+    terminerManche(
+      `Réponses : Joueur 1 « ${a.mot} » (${a.traduction}), Joueur 2 « ${b.mot} » (${b.traduction}).`
+    );
+    return;
+  }
+  if (etat.manche >= PARTIE.manches) {
+    afficherFin();
+    return;
+  }
+  etat.manche += 1;
+  distribuer();
+}
+
+function afficherFin() {
+  const { j1, j2 } = etat.scores;
+  $("resultat").textContent =
+    j1 === j2
+      ? `Égalité, ${j1} à ${j2}.`
+      : `${j1 > j2 ? "Joueur 1" : "Joueur 2"} gagne ${Math.max(j1, j2)} à ${Math.min(j1, j2)}.`;
+  $("fin").hidden = false;
+  $("rejouer").focus();
+}
+
+function nouvellePartie() {
+  etat.manche = 1;
+  etat.scores = { j1: 0, j2: 0 };
+  $("fin").hidden = true;
+  distribuer();
+}
+
+// ----- Démarrage -----
+
+const problemes = verifierDonnees();
+problemes.forEach(afficherProbleme);
+
+if (problemes.length === 0) {
+  for (const joueur of JOUEURS) {
+    $(`form-${joueur}`).addEventListener("submit", (evenement) => {
+      evenement.preventDefault();
+      valider(joueur);
+    });
+  }
+  $("montrer").addEventListener("click", montrerOuContinuer);
+  $("nouvelle-partie").addEventListener("click", nouvellePartie);
+  $("rejouer").addEventListener("click", nouvellePartie);
+  nouvellePartie();
+}
