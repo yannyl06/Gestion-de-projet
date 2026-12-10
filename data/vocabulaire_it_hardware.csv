@@ -1,0 +1,58 @@
+Mots,Traduction,Niveau
+Laptop,Ordinateur portable,Débutant
+Desktop,Ordinateur de bureau,Débutant
+Tablet,Tablette,Débutant
+Monitor,Écran / Moniteur,Débutant
+Keyboard,Clavier,Débutant
+Headset,Casque avec micro,Débutant
+Cursor,Curseur,Débutant
+Right click,Clic droit,Débutant
+Settings,Paramètres,Débutant
+Power button / On-off button,Bouton d'alimentation / Marche-arrêt,Débutant
+Enter,Touche Entrée,Débutant
+Copy / Paste,Copier / Coller,Débutant
+Delete,Supprimer,Débutant
+Directory / Folder,Dossier / Répertoire,Débutant
+Social media,Réseaux sociaux,Débutant
+Dot com,Point com (.com),Débutant
+Plug,Fiche électrique / Prise mâle,Débutant
+Power cable,Câble d'alimentation,Débutant
+Screwdriver,Tournevis,Débutant
+Tower,Tour (boîtier d'ordinateur),Intermédiaire
+Number pad,Pavé numérique,Intermédiaire
+Stylus,Stylet,Intermédiaire
+Power socket,Prise murale / Prise électrique,Intermédiaire
+Flash drive / Memory stick,Clé USB,Intermédiaire
+USB-C cable / port,Câble / Port USB-C,Intermédiaire
+Micro-USB,Câble / Port Micro-USB,Intermédiaire
+Ethernet cable,Câble Ethernet,Intermédiaire
+Ethernet / Modem port,Port Ethernet / Modem,Intermédiaire
+Fan,Ventilateur,Intermédiaire
+CPU (Central Processing Unit),Processeur (Unité centrale de traitement),Intermédiaire
+RAM (Random Access Memory),Mémoire vive (RAM),Intermédiaire
+SSD (Solid State Drive),Disque SSD (stockage flash),Intermédiaire
+HDD (Hard Disk Drive),Disque dur mécanique,Intermédiaire
+Graphics card (GPU),Carte graphique (GPU),Intermédiaire
+Lowercase,Minuscule,Intermédiaire
+Uppercase / Capital,Majuscule,Intermédiaire
+Reboot / Restart,Redémarrer,Intermédiaire
+IT Technician,Technicien informatique,Intermédiaire
+Motherboard,Carte mère,Avancé
+Heat sink,Dissipateur thermique / Radiateur,Avancé
+Microchip,Puce électronique / Circuit intégré,Avancé
+Switched-Mode Power Supply (SMPS),Alimentation à découpage,Avancé
+PCI (Peripheral Component Interconnect),Port / Bus PCI (interconnexion de composants),Avancé
+Capacitor,Condensateur,Avancé
+Resistor,Résistance (composant électronique),Avancé
+Inductor,Inductance / Bobine,Avancé
+Transistor,Transistor,Avancé
+Underscore,Tiret bas (_),Avancé
+Hyphen / Dash,Trait d'union / Tiret (-),Avancé
+Blue light filter,Filtre de lumière bleue,Avancé
+Algorithm,Algorithme,Avancé
+Boolean operations,Opérations booléennes (ET / OU / NON),Avancé
+Array,Tableau (structure de données),Avancé
+To debug / Debugging,Déboguer / Débogage,Avancé
+Software as a Service (SaaS),Logiciel en tant que service (SaaS),Avancé
+Data centre,Centre de données (Data center),Avancé
+Mainframe computer,Ordinateur central (Mainframe),Avancé
