@@ -209,12 +209,6 @@ function desactiverPropositions() {
   }
 }
 
-function revelerBonBouton(joueur) {
-  const id = etat.reponses[joueur];
-  const bouton = $(`propositions-${joueur}`).querySelector(`.proposition[data-id="${id}"]`);
-  if (bouton) bouton.classList.add("bonne");
-}
-
 // ----- Déroulement d'une partie -----
 
 function mettreAJourTableau() {
@@ -241,7 +235,7 @@ function distribuer() {
     $(`retour-${joueur}`).textContent = "";
   }
   $("message").textContent = "";
-  $("montrer").textContent = "Montrer la réponse";
+  $("suivante").hidden = true;
   mettreAJourTableau();
 }
 
@@ -249,7 +243,8 @@ function terminerManche(texte) {
   etat.mancheFinie = true;
   desactiverPropositions();
   $("message").textContent = texte;
-  $("montrer").textContent = etat.manche >= PARTIE.manches ? "Voir le résultat" : "Manche suivante";
+  $("suivante").textContent = etat.manche >= PARTIE.manches ? "Voir le résultat" : "Manche suivante";
+  $("suivante").hidden = false;
   mettreAJourTableau();
 }
 
@@ -273,18 +268,8 @@ function choisirProposition(joueur, idChoisi, bouton) {
   }
 }
 
-function montrerOuContinuer() {
-  if (!etat.mancheFinie) {
-    JOUEURS.forEach((joueur) => {
-      surligner(joueur);
-      revelerBonBouton(joueur);
-    });
-    const [a, b] = JOUEURS.map((j) => parId.get(etat.reponses[j]));
-    terminerManche(
-      `Réponses : Joueur 1 « ${a.mot} » (${a.traduction}), Joueur 2 « ${b.mot} » (${b.traduction}).`
-    );
-    return;
-  }
+function mancheSuivante() {
+  if (!etat.mancheFinie) return;
   if (etat.manche >= PARTIE.manches) {
     afficherFin();
     return;
@@ -316,7 +301,7 @@ const problemes = verifierDonnees();
 problemes.forEach(afficherProbleme);
 
 if (problemes.length === 0) {
-  $("montrer").addEventListener("click", montrerOuContinuer);
+  $("suivante").addEventListener("click", mancheSuivante);
   $("nouvelle-partie").addEventListener("click", nouvellePartie);
   $("rejouer").addEventListener("click", nouvellePartie);
   nouvellePartie();

@@ -437,6 +437,8 @@ h1 {
   transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
+.bouton[hidden] { display: none; }
+
 .bouton:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); }
 .bouton:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
 
