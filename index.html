@@ -22,8 +22,8 @@
       </div>
       <h1>Trouve le point commun</h1>
       <p class="consigne">
-        Trouve l'image que ta carte partage avec la carte du milieu, puis écris son nom en anglais.
-        Le plus rapide gagne la manche.
+        Trouve l'icône que ta carte partage avec la carte du milieu, puis clique sur le bon mot anglais parmi les 5 propositions.
+        Le plus rapide valide le point !
       </p>
     </header>
 
@@ -47,24 +47,14 @@
       <section class="zone zone-j1" aria-labelledby="titre-j1">
         <h2 id="titre-j1"><span class="pastille rouge" aria-hidden="true"></span>Joueur 1</h2>
         <div class="carte carte-j1" id="carte-j1"></div>
-        <form class="reponse" id="form-j1" autocomplete="off">
-          <label class="invisible" for="reponse-j1">Réponse du joueur 1</label>
-          <input id="reponse-j1" type="text" lang="en" placeholder="En anglais"
-                 autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
-          <button id="ok-j1" type="submit">OK</button>
-        </form>
+        <div class="propositions" id="propositions-j1" role="group" aria-label="5 propositions de mots pour Joueur 1"></div>
         <p class="retour" id="retour-j1" aria-live="polite"></p>
       </section>
 
       <section class="zone zone-j2" aria-labelledby="titre-j2">
         <h2 id="titre-j2"><span class="pastille bleue" aria-hidden="true"></span>Joueur 2</h2>
         <div class="carte carte-j2" id="carte-j2"></div>
-        <form class="reponse" id="form-j2" autocomplete="off">
-          <label class="invisible" for="reponse-j2">Réponse du joueur 2</label>
-          <input id="reponse-j2" type="text" lang="en" placeholder="En anglais"
-                 autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
-          <button id="ok-j2" type="submit">OK</button>
-        </form>
+        <div class="propositions" id="propositions-j2" role="group" aria-label="5 propositions de mots pour Joueur 2"></div>
         <p class="retour" id="retour-j2" aria-live="polite"></p>
       </section>
     </main>

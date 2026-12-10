@@ -1,9 +1,11 @@
 // ===== Le jeu : une carte au milieu, une carte par joueur =====
-// Chaque carte de joueur a exactement une image en commun avec la carte du milieu.
-// Le premier joueur qui écrit le bon mot anglais gagne la manche.
+// Chaque carte de joueur a exactement une icône en commun avec la carte du milieu.
+// 5 propositions de mots anglais (boutons CTA) s'affichent sous chaque carte Dobble.
+// Le premier joueur qui sélectionne le bon mot valide le point de la manche.
 
 const NIVEAUX = ["debutant", "intermediaire", "avance"];
 const ELEMENTS_PAR_CARTE = 4;
+const NB_PROPOSITIONS = PARTIE.propositionsParJoueur || 5;
 const JOUEURS = ["j1", "j2"];
 const NOMS = { j1: "Joueur 1", j2: "Joueur 2" };
 
@@ -46,6 +48,10 @@ function verifierDonnees() {
     }
     parId.set(entree.id, entree);
   });
+
+  if (VOCABULAIRE.length < NB_PROPOSITIONS) {
+    problemes.push(`Il faut au moins ${NB_PROPOSITIONS} mots dans le vocabulaire pour afficher ${NB_PROPOSITIONS} propositions.`);
+  }
 
   if (CARTES.length < 3) problemes.push("Il faut au moins 3 cartes dans le paquet.");
 
@@ -94,18 +100,6 @@ function melanger(liste) {
 
 function auHasard(min, max) {
   return min + Math.random() * (max - min);
-}
-
-// Compare une réponse au mot attendu sans tenir compte des majuscules, des accents,
-// des espaces en trop ni d'un article au début (« the cat », « a cat »).
-function normaliser(texte) {
-  return texte
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .trim()
-    .replace(/\s+/g, " ")
-    .replace(/^(the|a|an) /, "");
 }
 
 // ----- Affichage des cartes -----
@@ -166,6 +160,61 @@ function surligner(joueur) {
   }
 }
 
+// ----- 5 propositions de mots (boutons CTA sous les cartes) -----
+
+function genererPropositions(joueur) {
+  const bonneReponse = etat.reponses[joueur];
+
+  // Priorité aux autres icônes visibles sur la carte du joueur et la carte du milieu
+  // pour éviter qu'un joueur devine sans repérer le vrai point commun.
+  const leurresVisibles = melanger(
+    [...new Set([...etat.cartes[joueur], ...etat.cartes.milieu])].filter((id) => id !== bonneReponse)
+  );
+
+  const autresMots = melanger(
+    VOCABULAIRE.map((e) => e.id).filter((id) => id !== bonneReponse && !leurresVisibles.includes(id))
+  );
+
+  const leurres = [...leurresVisibles, ...autresMots].slice(0, NB_PROPOSITIONS - 1);
+  return melanger([bonneReponse, ...leurres]);
+}
+
+function afficherPropositions(joueur) {
+  const conteneur = $(`propositions-${joueur}`);
+  const propositions = genererPropositions(joueur);
+
+  const boutons = propositions.map((id) => {
+    const entree = parId.get(id);
+    const bouton = document.createElement("button");
+    bouton.type = "button";
+    bouton.className = "proposition";
+    bouton.lang = "en";
+    bouton.dataset.id = id;
+    bouton.setAttribute("aria-pressed", "false");
+    bouton.textContent = entree.mot;
+    bouton.addEventListener("click", () => choisirProposition(joueur, id, bouton));
+    return bouton;
+  });
+
+  conteneur.replaceChildren(...boutons);
+}
+
+function desactiverPropositions() {
+  for (const joueur of JOUEURS) {
+    $(`propositions-${joueur}`)
+      .querySelectorAll(".proposition")
+      .forEach((bouton) => {
+        bouton.disabled = true;
+      });
+  }
+}
+
+function revelerBonBouton(joueur) {
+  const id = etat.reponses[joueur];
+  const bouton = $(`propositions-${joueur}`).querySelector(`.proposition[data-id="${id}"]`);
+  if (bouton) bouton.classList.add("bonne");
+}
+
 // ----- Déroulement d'une partie -----
 
 function mettreAJourTableau() {
@@ -188,11 +237,7 @@ function distribuer() {
   afficherCarte($("carte-j2"), carteJ2);
 
   for (const joueur of JOUEURS) {
-    const champ = $(`reponse-${joueur}`);
-    champ.value = "";
-    champ.disabled = false;
-    champ.classList.remove("faux");
-    $(`ok-${joueur}`).disabled = false;
+    afficherPropositions(joueur);
     $(`retour-${joueur}`).textContent = "";
   }
   $("message").textContent = "";
@@ -202,39 +247,38 @@ function distribuer() {
 
 function terminerManche(texte) {
   etat.mancheFinie = true;
-  for (const joueur of JOUEURS) {
-    $(`reponse-${joueur}`).disabled = true;
-    $(`ok-${joueur}`).disabled = true;
-  }
+  desactiverPropositions();
   $("message").textContent = texte;
   $("montrer").textContent = etat.manche >= PARTIE.manches ? "Voir le résultat" : "Manche suivante";
   mettreAJourTableau();
 }
 
-function valider(joueur) {
-  if (etat.mancheFinie) return;
-  const champ = $(`reponse-${joueur}`);
-  const essai = normaliser(champ.value);
-  if (!essai) return;
+function choisirProposition(joueur, idChoisi, bouton) {
+  if (etat.mancheFinie || bouton.disabled) return;
 
+  bouton.setAttribute("aria-pressed", "true");
   const attendu = parId.get(etat.reponses[joueur]);
-  if (essai === normaliser(attendu.mot)) {
+
+  if (idChoisi === etat.reponses[joueur]) {
     etat.scores[joueur] += 1;
+    bouton.classList.add("bonne");
     surligner(joueur);
-    $(`retour-${joueur}`).textContent = "Bravo !";
+    $(`retour-${joueur}`).textContent = "Bravo ! +1 point";
     terminerManche(`${NOMS[joueur]} gagne la manche : « ${attendu.mot} » (${attendu.traduction}).`);
   } else {
-    champ.classList.remove("faux");
-    void champ.offsetWidth;
-    champ.classList.add("faux");
-    $(`retour-${joueur}`).textContent = "Ce n'est pas ça, essaie encore.";
-    champ.select();
+    const choisi = parId.get(idChoisi);
+    bouton.classList.add("fausse");
+    bouton.disabled = true;
+    $(`retour-${joueur}`).textContent = `Ce n'est pas « ${choisi.mot} », essaie encore !`;
   }
 }
 
 function montrerOuContinuer() {
   if (!etat.mancheFinie) {
-    JOUEURS.forEach(surligner);
+    JOUEURS.forEach((joueur) => {
+      surligner(joueur);
+      revelerBonBouton(joueur);
+    });
     const [a, b] = JOUEURS.map((j) => parId.get(etat.reponses[j]));
     terminerManche(
       `Réponses : Joueur 1 « ${a.mot} » (${a.traduction}), Joueur 2 « ${b.mot} » (${b.traduction}).`
@@ -272,12 +316,6 @@ const problemes = verifierDonnees();
 problemes.forEach(afficherProbleme);
 
 if (problemes.length === 0) {
-  for (const joueur of JOUEURS) {
-    $(`form-${joueur}`).addEventListener("submit", (evenement) => {
-      evenement.preventDefault();
-      valider(joueur);
-    });
-  }
   $("montrer").addEventListener("click", montrerOuContinuer);
   $("nouvelle-partie").addEventListener("click", nouvellePartie);
   $("rejouer").addEventListener("click", nouvellePartie);
