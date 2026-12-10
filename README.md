@@ -1,6 +1,6 @@
 # 🎯 Dobble IT English — Appli de révision d'anglais (B1)
 
-Application web de révision du vocabulaire **IT Hardware** en anglais, inspirée de la mécanique du jeu **Dobble**, réalisée dans le cadre du module **B2 – Gestion de projet IA (Aivancity)** avec une organisation **Scrum / Kanban**.
+Application web de révision du vocabulaire **IT Hardware** en anglais, inspirée de la mécanique du jeu **Dobble**, réalisée dans le cadre du module **B2 – Gestion de projet IA (Aivancity)** avec une organisation hybride **Scrum / Kanban**.
 
 ---
 
@@ -8,65 +8,44 @@ Application web de révision du vocabulaire **IT Hardware** en anglais, inspiré
 
 Permettre à des étudiants de **B1** de réviser efficacement le vocabulaire anglais informatique de leur cours de manière ludique, rapide et autonome :
 
-- **Mécanique Dobble vérifiée mathématiquement** : chaque paquet contient **13 cartes de 4 icônes** construites selon un plan projectif fini d'ordre 3 ($n^2 + n + 1 = 13$), garantissant **exactement 1 icône commune** entre deux cartes quelconques (78/78 paires vérifiées).
-- **Révision active par 5 propositions CTA** : sous chaque carte Dobble, **5 boutons Call-to-Action** proposent 1 bonne réponse et 4 leurres choisis en priorité parmi les autres icônes visibles. Le premier joueur qui clique sur le bon mot anglais valide le point.
+- **Mécanique Dobble vérifiée mathématiquement** :
+  - **Par niveau (4 icônes / carte)** : 3 paquets de **13 cartes de 4 icônes** (plan projectif fini d'ordre 3 : $3^2 + 3 + 1 = 13$), garantissant **exactement 1 icône commune** entre deux cartes quelconques.
+  - **Mode complet (8 icônes / carte)** : 1 grand paquet de **57 cartes de 8 icônes** (plan projectif fini d'ordre 7 : $7^2 + 7 + 1 = 57$) couvrant les 3 niveaux.
+- **Révision active par 5 propositions CTA** : sous chaque carte Dobble, **5 boutons Call-to-Action** proposent 1 bonne réponse et 4 leurres choisis en priorité parmi les autres icônes visibles. Le premier joueur qui sélectionne le bon mot anglais valide le point.
 - **Zéro donnée personnelle conservée (RGPD by design)** : aucun compte, aucune inscription, aucun cookie de suivi, aucun stockage serveur.
 - **Mobile-First & accessible** : jouable directement sur smartphone ou ordinateur (modes clair/sombre et navigation clavier supportés).
 
 ---
 
-## ✨ Fonctionnalités actuelles
+## 🗂️ Architecture du projet
 
-- **Plateau 3 cartes** : 1 carte centrale + 1 carte Joueur 1 (rouge) + 1 carte Joueur 2 (bleu).
-- **5 boutons CTA de mots anglais** sous chaque carte joueur avec retour visuel immédiat :
-  - Bonne réponse : surlignage des icônes communes, validation verte (`✓`), **+1 point**, affichage du bouton **« Manche suivante »**.
-  - Mauvaise réponse : secousse, bouton barré/désactivé et possibilité de réessayer.
-- **Partie en 10 manches** avec suivi des scores en direct et écran de résultat final (« Rejouer »).
-- **Base de données IT Hardware (`data/`)** : **57 mots vérifiés** issus du support de cours d'anglais B1, sans doublon, répartis équitablement sur 3 niveaux (**19 Débutant**, **19 Intermédiaire**, **19 Avancé**).
-- **Contrôle automatique d'intégrité (`verifierDonnees()`)** : vérifie au lancement l'unicité des identifiants, les champs requis et la règle Dobble sur toutes les paires de cartes.
-
----
-
-## 🗂️ Architecture du dépôt
-
+### Sur la branche `main` (modélisation des cartes & icônes)
 ```text
 Gestion-de-projet/
-├── index.html                        # Structure sémantique de la table de jeu
-├── style.css                         # Design responsive (mobile & desktop), modes clair/sombre
-├── app.js                            # Moteur de jeu, génération des 5 CTA, scores & vérifications
-├── donnees.js                        # Vocabulaire actif (13 mots) et paquet Dobble (13 cartes)
-├── images/
-│   └── LISEZMOI.md                   # Règles de nommage, formats et sources des icônes (T04)
-├── data/
-│   ├── README.md                     # Documentation du schéma de la base de données (T03)
-│   ├── vocabulaire_it_hardware.csv   # Base tabulaire 4 colonnes : Mot (FR), Traduction (EN), Libellé complet, Niveau
-│   ├── vocabulaire_it_hardware.json  # Base JSON compatible avec donnees.js et app.js
-│   └── vocabulaire_it_hardware.xlsx  # Classeur Excel avec Tableaux Croisés Dynamiques, Segment et Graphique
-└── README.md                         # Présentation générale du projet
+├── cartes/
+│   ├── generer_paquets_4_icones.py   # Générateur des 3 paquets de 13 cartes (4 icônes/carte)
+│   ├── cartes_4icones.json           # Paquets de 13 cartes par niveau (Débutant, Intermédiaire, Avancé)
+│   ├── generer_paquet_57.py          # Générateur du paquet complet de 57 cartes (8 icônes/carte)
+│   ├── cartes57_par_niveau.json      # Paquet complet de 57 cartes classées par niveau
+│   ├── palette13.html / .png         # Aperçu visuel des paquets de 13 cartes
+│   └── palette57_niveaux.html / .png # Aperçu visuel du paquet de 57 cartes
+├── icones/                           # 57 icônes IT Hardware redessinées au même style
+└── README.md                         # Documentation du projet
 ```
+
+### Sur les branches fonctionnelles en cours d'intégration
+- **`T03-vocabulaire-anglais`** (`data/`) :
+  - `vocabulaire_it_hardware.csv` : base de données 4 colonnes (`Mot (FR)`, `Traduction (EN)`, `Libellé complet`, `Niveau`).
+  - `vocabulaire_it_hardware.json` : base JSON compatible avec le moteur web (`id`, `mot`, `libelle`, `traduction`, `niveau`, `image`, `emoji`).
+  - `vocabulaire_it_hardware.xlsx` : classeur Excel avec Tableaux Croisés Dynamiques, Segment « Niveau » et Graphique.
+- **`T06-afficher-cartes`** : interface web du plateau 3 cartes Dobble (`index.html`, `style.css`, `app.js`, `donnees.js`, `images/LISEZMOI.md`).
+- **`T07-propositions-mots`** : intégration des **5 boutons CTA de propositions de mots** sous chaque carte Dobble, validation des points au clic, bouton « Manche suivante » conditionnel et base `data/`.
 
 ---
 
-## 🚀 Lancer le projet en local
+## 📊 Base de données du vocabulaire (`IT Hardware Vocabulary`)
 
-Aucun serveur ni installation de dépendance n'est nécessaire (application 100 % Front-End statique HTML / CSS / JS) :
-
-```bash
-# 1. Cloner le dépôt
-git clone https://github.com/yannyl06/Gestion-de-projet.git
-cd Gestion-de-projet
-
-# 2. (Si nécessaire) Basculer sur la branche de travail la plus récente
-git checkout T07-propositions-mots
-
-# 3. Ouvrir index.html directement dans votre navigateur
-```
-
----
-
-## 📊 Base de données du vocabulaire (`data/`)
-
-Le vocabulaire provient directement du support de cours B1 *IT Hardware Vocabulary* (coquilles corrigées et doublons éliminés) :
+Les **57 termes** proviennent directement du support de cours d'anglais B1 (coquilles corrigées, 0 doublon) :
 
 | Niveau | Nombre de mots | Exemples |
 | :--- | :---: | :--- |
@@ -75,34 +54,48 @@ Le vocabulaire provient directement du support de cours B1 *IT Hardware Vocabula
 | **Avancé** | 19 | `Motherboard`, `Heat sink`, `Capacitor`, `Transistor`, `Algorithm`, `SaaS` |
 | **Total** | **57** | **4 colonnes** : `Mot (FR)` · `Traduction (EN)` · `Libellé complet` · `Niveau` |
 
-Chaque niveau dépasse le seuil des **13 mots minimum** nécessaires pour générer un paquet complet de 13 cartes Dobble.
+---
+
+## 🚀 Lancer le projet en local
+
+### 1. Tester le jeu web (100 % Front-End statique, sans serveur)
+```bash
+git clone https://github.com/yannyl06/Gestion-de-projet.git
+cd Gestion-de-projet
+git checkout T07-propositions-mots
+# Ouvrir ensuite index.html directement dans votre navigateur
+```
+
+### 2. Régénérer ou visualiser les paquets Dobble (Python)
+```bash
+# Depuis la branche main
+python cartes/generer_paquets_4_icones.py
+python cartes/generer_paquet_57.py
+# Ouvrir cartes/palette13.html ou cartes/palette57_niveaux.html dans le navigateur
+```
 
 ---
 
-## 🛠️ Organisation Scrum / Kanban & Workflow Git
+## 🛠️ Gestion de projet (Scrum / Kanban & Git)
 
-Le projet est piloté sur **Trello** en **3 sprints** avec :
-- **Priorisation MoSCoW** (`MUST`, `SHOULD`, `COULD`) et estimation en tailles (`XS = 1`, `S = 2`, `M = 3`, `L = 5`, `XL = 8`).
-- **Flux Kanban** : `Backlog` → `Sprint N` → `En cours (3 max)` → `Terminé` (après validation client en revue).
-- **Convention Git** : **1 branche par carte Trello**, fusionnée dans `main` via Pull Request :
-  - `T03-vocabulaire-anglais` : base de données IT Hardware (`CSV`, `JSON`, `Excel TCD`).
-  - `T06-afficher-cartes` : plateau 3 cartes Dobble, design et dossier `images/`.
-  - `T07-propositions-mots` : 5 boutons CTA de propositions de mots, validation du point et intégration du vocabulaire IT Hardware.
+Le suivi est réalisé sur **Trello** sur **3 sprints** :
+- **Priorisation MoSCoW** (`MUST`, `SHOULD`, `COULD`) et estimations en tailles (`XS = 1`, `S = 2`, `M = 3`, `L = 5`, `XL = 8`).
+- **Flux Kanban** : `Backlog` → `Sprint N` → `En cours (3 max)` → `Terminé` (validé en revue client).
+- **Workflow Git** : **1 branche par carte Trello** (`T03-...`, `T05-...`, `T06-...`, `T07-...`), revue et fusion sur `main` via Pull Request.
 
 ---
 
 ## 🗺️ Feuille de route
 
-- [x] **T01** — Choix de la stack Web statique (HTML/CSS/JS) et initialisation du dépôt
-- [x] **T03** — Préparation et vérification du vocabulaire IT Hardware (57 mots, 3 niveaux)
-- [x] **T06** — Affichage du plateau de cartes Dobble responsive
-- [x] **T07** — 5 boutons CTA de propositions de mots et validation des points
-- [ ] **T04** — Ajout des icônes définitives libres de droits dans `images/`
-- [ ] **T05** — Générateur automatique de cartes Dobble pour n'importe quelle liste de 13 mots
-- [ ] **T09** — Écran d'accueil et règles rapides (« Comment jouer »)
-- [ ] **T10** — Sélecteur de niveau (`Débutant` / `Intermédiaire` / `Avancé`) sur les 57 mots
+- [x] **T01** — Choix de la stack Web statique (HTML/CSS/JS) et création du dépôt GitHub
+- [x] **T03** — Base de données IT Hardware vérifiée (57 mots, 3 niveaux : CSV, JSON, Excel TCD)
+- [x] **T04 / T05** — Création des 57 icônes harmonisées (`icones/`) et génération mathématique des paquets Dobble (`cartes/`)
+- [x] **T06** — Affichage du plateau de 3 cartes Dobble responsive
+- [x] **T07** — 5 boutons CTA de propositions de mots sous les cartes et validation du point
+- [ ] **T08 / T09** — Fusion des branches dans `main`, écran d'accueil, règles rapides et liaison des 57 icônes
+- [ ] **T10** — Sélecteur de niveau (`Débutant` / `Intermédiaire` / `Avancé`) branché sur les paquets `cartes/`
 - [ ] **T12** — Tests utilisateurs avec des étudiants B1 sur téléphone
-- [ ] **T13** — Corrections prioritaires, mise en ligne (GitHub Pages) et soutenance finale
+- [ ] **T13** — Corrections prioritaires, déploiement en ligne (GitHub Pages) et soutenance finale
 
 ---
 
@@ -111,4 +104,4 @@ Le projet est piloté sur **Trello** en **3 sprints** avec :
 - **Product Owner** : *(à compléter)*
 - **Scrum Master (Chef de projet IA)** : *(à compléter)*
 - **Développeurs** : *(à compléter)*
-- **Lien de l'application déployée** : *(à compléter lors de la mise en ligne GitHub Pages)*
+- **Lien de l'application déployée** : *(à compléter lors de la mise en ligne)*
