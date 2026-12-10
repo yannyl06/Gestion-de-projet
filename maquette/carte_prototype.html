@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette – carte du jeu (sans icônes)</title>
+<style>
+:root{--bg:#0b1220;--panel:#121c31;--ink:#e7ecf7;--mute:#98a6c3;--line:#26344f;--main:#38d9a9;--hit:#ffd43b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;display:flex;gap:40px;flex-wrap:wrap;justify-content:center;align-items:center;min-height:100vh;padding:24px}
+.carte{container-type:inline-size;position:relative;width:min(420px,90vw);aspect-ratio:1;border-radius:50%;border:5px solid var(--main);background:radial-gradient(circle at 35% 30%,#1b2a48,#0e1729);box-shadow:0 0 24px #38d9a944}
+/* 4 emplacements d'icône : position (en % de la carte), rotation et taille donnent l'aspect "Dobble" */
+.slot{position:absolute;width:24cqw;height:24cqw;transform:translate(-50%,-50%) rotate(var(--r));border:2px dashed var(--mute);border-radius:14%;display:flex;align-items:center;justify-content:center;color:var(--mute);font:700 5cqw ui-monospace,Menlo,monospace;background:#ffffff0d}
+.notes{max-width:380px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 22px;color:var(--mute)}
+.notes h1{font:700 1.2rem ui-monospace,Menlo,monospace;color:var(--main);margin:0 0 10px}
+.notes li{margin-bottom:6px}.notes b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="carte" role="img" aria-label="Carte ronde avec 4 emplacements d'icône vides">
+  <div class="slot" style="left:32%;top:32%;--r:-12deg">1</div>
+  <div class="slot" style="left:68%;top:33%;--r:15deg">2</div>
+  <div class="slot" style="left:33%;top:68%;--r:8deg">3</div>
+  <div class="slot" style="left:67%;top:67%;--r:-18deg">4</div>
+</div>
+<div class="notes">
+  <h1>&gt; maquette_carte</h1>
+  <ul>
+    <li><b>Forme :</b> disque, bordure colorée (vert = carte du milieu, orange = joueur 1, bleu = joueur 2)</li>
+    <li><b>4 emplacements</b> d'icône, carrés aux coins arrondis</li>
+    <li><b>Taille d'une icône :</b> environ 24 % de la largeur de la carte</li>
+    <li><b>Position</b> : légèrement décalée et tournée (±25°) à chaque manche</li>
+    <li><b>Icône commune</b> : entourée en jaune après la réponse</li>
+    <li>Les icônes sont dans le dossier <code>icones/</code> (57 images carrées, fond blanc)</li>
+  </ul>
+</div>
+</body>
+</html>
