@@ -1,0 +1,1034 @@
+{
+ "Débutant": [
+  {
+   "carte": 51,
+   "icones": [
+    "hdd",
+    "plug",
+    "keyboard",
+    "social",
+    "stylus",
+    "headset",
+    "socket",
+    "technician"
+   ],
+   "composition": {
+    "D": 4,
+    "I": 4,
+    "A": 0
+   }
+  },
+  {
+   "carte": 8,
+   "icones": [
+    "tablet",
+    "plug",
+    "desktop",
+    "dotcom",
+    "usbmicro",
+    "folder",
+    "datacentre",
+    "lowercase"
+   ],
+   "composition": {
+    "D": 5,
+    "I": 2,
+    "A": 1
+   }
+  },
+  {
+   "carte": 20,
+   "icones": [
+    "screwdriver",
+    "hdd",
+    "desktop",
+    "enter",
+    "heatsink",
+    "cursor",
+    "usbc",
+    "rightclick"
+   ],
+   "composition": {
+    "D": 5,
+    "I": 2,
+    "A": 1
+   }
+  },
+  {
+   "carte": 22,
+   "icones": [
+    "tablet",
+    "social",
+    "gpu",
+    "monitor",
+    "reboot",
+    "cursor",
+    "copypaste",
+    "boolean"
+   ],
+   "composition": {
+    "D": 5,
+    "I": 2,
+    "A": 1
+   }
+  },
+  {
+   "carte": 12,
+   "icones": [
+    "ram",
+    "headset",
+    "gpu",
+    "ethcable",
+    "powercable",
+    "laptop",
+    "usbc",
+    "lowercase"
+   ],
+   "composition": {
+    "D": 3,
+    "I": 5,
+    "A": 0
+   }
+  },
+  {
+   "carte": 30,
+   "icones": [
+    "fan",
+    "headset",
+    "desktop",
+    "mainframe",
+    "settings",
+    "numpad",
+    "copypaste",
+    "ssd"
+   ],
+   "composition": {
+    "D": 4,
+    "I": 3,
+    "A": 1
+   }
+  },
+  {
+   "carte": 50,
+   "icones": [
+    "tablet",
+    "fan",
+    "algorithm",
+    "powerbutton",
+    "ram",
+    "screwdriver",
+    "tower",
+    "technician"
+   ],
+   "composition": {
+    "D": 3,
+    "I": 4,
+    "A": 1
+   }
+  },
+  {
+   "carte": 54,
+   "icones": [
+    "flash",
+    "powercable",
+    "delete",
+    "settings",
+    "usbmicro",
+    "reboot",
+    "heatsink",
+    "technician"
+   ],
+   "composition": {
+    "D": 3,
+    "I": 4,
+    "A": 1
+   }
+  },
+  {
+   "carte": 18,
+   "icones": [
+    "powerbutton",
+    "headset",
+    "capacitor",
+    "monitor",
+    "usbmicro",
+    "cpu",
+    "saas",
+    "rightclick"
+   ],
+   "composition": {
+    "D": 4,
+    "I": 2,
+    "A": 2
+   }
+  },
+  {
+   "carte": 21,
+   "icones": [
+    "tower",
+    "plug",
+    "debug",
+    "pci",
+    "flash",
+    "laptop",
+    "copypaste",
+    "rightclick"
+   ],
+   "composition": {
+    "D": 4,
+    "I": 2,
+    "A": 2
+   }
+  },
+  {
+   "carte": 35,
+   "icones": [
+    "tower",
+    "social",
+    "capacitor",
+    "enter",
+    "powercable",
+    "folder",
+    "transistor",
+    "ssd"
+   ],
+   "composition": {
+    "D": 4,
+    "I": 2,
+    "A": 2
+   }
+  },
+  {
+   "carte": 39,
+   "icones": [
+    "powerbutton",
+    "plug",
+    "gpu",
+    "enter",
+    "delete",
+    "numpad",
+    "bluelight",
+    "resistor"
+   ],
+   "composition": {
+    "D": 4,
+    "I": 2,
+    "A": 2
+   }
+  },
+  {
+   "carte": 46,
+   "icones": [
+    "powerbutton",
+    "keyboard",
+    "ethport",
+    "ethcable",
+    "heatsink",
+    "folder",
+    "copypaste",
+    "hyphen"
+   ],
+   "composition": {
+    "D": 4,
+    "I": 2,
+    "A": 2
+   }
+  },
+  {
+   "carte": 49,
+   "icones": [
+    "tower",
+    "headset",
+    "uppercase",
+    "dotcom",
+    "delete",
+    "cursor",
+    "microchip",
+    "hyphen"
+   ],
+   "composition": {
+    "D": 4,
+    "I": 2,
+    "A": 2
+   }
+  },
+  {
+   "carte": 3,
+   "icones": [
+    "algorithm",
+    "keyboard",
+    "desktop",
+    "monitor",
+    "delete",
+    "laptop",
+    "transistor",
+    "smps"
+   ],
+   "composition": {
+    "D": 5,
+    "I": 0,
+    "A": 3
+   }
+  },
+  {
+   "carte": 19,
+   "icones": [
+    "ram",
+    "socket",
+    "ethport",
+    "dotcom",
+    "reboot",
+    "numpad",
+    "transistor",
+    "rightclick"
+   ],
+   "composition": {
+    "D": 2,
+    "I": 5,
+    "A": 1
+   }
+  },
+  {
+   "carte": 29,
+   "icones": [
+    "tablet",
+    "stylus",
+    "ethport",
+    "pci",
+    "delete",
+    "cpu",
+    "usbc",
+    "ssd"
+   ],
+   "composition": {
+    "D": 2,
+    "I": 5,
+    "A": 1
+   }
+  },
+  {
+   "carte": 37,
+   "icones": [
+    "fan",
+    "socket",
+    "uppercase",
+    "monitor",
+    "flash",
+    "folder",
+    "usbc",
+    "resistor"
+   ],
+   "composition": {
+    "D": 2,
+    "I": 5,
+    "A": 1
+   }
+  },
+  {
+   "carte": 27,
+   "icones": [
+    "screwdriver",
+    "plug",
+    "uppercase",
+    "ethcable",
+    "settings",
+    "cpu",
+    "transistor",
+    "boolean"
+   ],
+   "composition": {
+    "D": 3,
+    "I": 3,
+    "A": 2
+   }
+  }
+ ],
+ "Intermédiaire": [
+  {
+   "carte": 34,
+   "icones": [
+    "screwdriver",
+    "keyboard",
+    "gpu",
+    "dotcom",
+    "flash",
+    "underscore",
+    "saas",
+    "ssd"
+   ],
+   "composition": {
+    "D": 3,
+    "I": 3,
+    "A": 2
+   }
+  },
+  {
+   "carte": 55,
+   "icones": [
+    "numpad",
+    "cursor",
+    "laptop",
+    "motherboard",
+    "underscore",
+    "folder",
+    "cpu",
+    "technician"
+   ],
+   "composition": {
+    "D": 3,
+    "I": 3,
+    "A": 2
+   }
+  },
+  {
+   "carte": 4,
+   "icones": [
+    "powerbutton",
+    "social",
+    "debug",
+    "dotcom",
+    "settings",
+    "motherboard",
+    "usbc",
+    "smps"
+   ],
+   "composition": {
+    "D": 4,
+    "I": 1,
+    "A": 3
+   }
+  },
+  {
+   "carte": 15,
+   "icones": [
+    "tablet",
+    "keyboard",
+    "uppercase",
+    "mainframe",
+    "powercable",
+    "motherboard",
+    "bluelight",
+    "rightclick"
+   ],
+   "composition": {
+    "D": 4,
+    "I": 1,
+    "A": 3
+   }
+  },
+  {
+   "carte": 43,
+   "icones": [
+    "tablet",
+    "socket",
+    "array",
+    "enter",
+    "settings",
+    "laptop",
+    "saas",
+    "hyphen"
+   ],
+   "composition": {
+    "D": 4,
+    "I": 1,
+    "A": 3
+   }
+  },
+  {
+   "carte": 5,
+   "icones": [
+    "ram",
+    "stylus",
+    "uppercase",
+    "enter",
+    "usbmicro",
+    "underscore",
+    "copypaste",
+    "smps"
+   ],
+   "composition": {
+    "D": 2,
+    "I": 4,
+    "A": 2
+   }
+  },
+  {
+   "carte": 9,
+   "icones": [
+    "fan",
+    "keyboard",
+    "debug",
+    "enter",
+    "reboot",
+    "cpu",
+    "microchip",
+    "lowercase"
+   ],
+   "composition": {
+    "D": 2,
+    "I": 4,
+    "A": 2
+   }
+  },
+  {
+   "carte": 14,
+   "icones": [
+    "tower",
+    "hdd",
+    "ethport",
+    "monitor",
+    "settings",
+    "underscore",
+    "bluelight",
+    "lowercase"
+   ],
+   "composition": {
+    "D": 2,
+    "I": 4,
+    "A": 2
+   }
+  },
+  {
+   "carte": 32,
+   "icones": [
+    "powerbutton",
+    "hdd",
+    "uppercase",
+    "inductor",
+    "reboot",
+    "laptop",
+    "datacentre",
+    "ssd"
+   ],
+   "composition": {
+    "D": 2,
+    "I": 4,
+    "A": 2
+   }
+  },
+  {
+   "carte": 2,
+   "icones": [
+    "fan",
+    "plug",
+    "ethport",
+    "inductor",
+    "powercable",
+    "cursor",
+    "saas",
+    "smps"
+   ],
+   "composition": {
+    "D": 3,
+    "I": 2,
+    "A": 3
+   }
+  },
+  {
+   "carte": 13,
+   "icones": [
+    "screwdriver",
+    "socket",
+    "capacitor",
+    "inductor",
+    "delete",
+    "motherboard",
+    "copypaste",
+    "lowercase"
+   ],
+   "composition": {
+    "D": 3,
+    "I": 2,
+    "A": 3
+   }
+  },
+  {
+   "carte": 16,
+   "icones": [
+    "fan",
+    "social",
+    "array",
+    "ethcable",
+    "delete",
+    "underscore",
+    "datacentre",
+    "rightclick"
+   ],
+   "composition": {
+    "D": 3,
+    "I": 2,
+    "A": 3
+   }
+  },
+  {
+   "carte": 17,
+   "icones": [
+    "algorithm",
+    "stylus",
+    "gpu",
+    "inductor",
+    "settings",
+    "folder",
+    "microchip",
+    "rightclick"
+   ],
+   "composition": {
+    "D": 3,
+    "I": 2,
+    "A": 3
+   }
+  },
+  {
+   "carte": 38,
+   "icones": [
+    "algorithm",
+    "hdd",
+    "array",
+    "dotcom",
+    "powercable",
+    "cpu",
+    "copypaste",
+    "resistor"
+   ],
+   "composition": {
+    "D": 3,
+    "I": 2,
+    "A": 3
+   }
+  },
+  {
+   "carte": 41,
+   "icones": [
+    "screwdriver",
+    "social",
+    "ethport",
+    "mainframe",
+    "usbmicro",
+    "laptop",
+    "microchip",
+    "resistor"
+   ],
+   "composition": {
+    "D": 3,
+    "I": 2,
+    "A": 3
+   }
+  },
+  {
+   "carte": 48,
+   "icones": [
+    "screwdriver",
+    "stylus",
+    "debug",
+    "monitor",
+    "powercable",
+    "numpad",
+    "datacentre",
+    "hyphen"
+   ],
+   "composition": {
+    "D": 3,
+    "I": 2,
+    "A": 3
+   }
+  },
+  {
+   "carte": 53,
+   "icones": [
+    "ethcable",
+    "inductor",
+    "monitor",
+    "dotcom",
+    "enter",
+    "pci",
+    "mainframe",
+    "technician"
+   ],
+   "composition": {
+    "D": 3,
+    "I": 2,
+    "A": 3
+   }
+  },
+  {
+   "carte": 11,
+   "icones": [
+    "powerbutton",
+    "stylus",
+    "array",
+    "mainframe",
+    "flash",
+    "cursor",
+    "transistor",
+    "lowercase"
+   ],
+   "composition": {
+    "D": 2,
+    "I": 3,
+    "A": 3
+   }
+  },
+  {
+   "carte": 47,
+   "icones": [
+    "ram",
+    "social",
+    "desktop",
+    "inductor",
+    "flash",
+    "cpu",
+    "bluelight",
+    "hyphen"
+   ],
+   "composition": {
+    "D": 2,
+    "I": 3,
+    "A": 3
+   }
+  }
+ ],
+ "Avancé": [
+  {
+   "carte": 6,
+   "icones": [
+    "screwdriver",
+    "headset",
+    "array",
+    "pci",
+    "reboot",
+    "folder",
+    "bluelight",
+    "smps"
+   ],
+   "composition": {
+    "D": 3,
+    "I": 1,
+    "A": 4
+   }
+  },
+  {
+   "carte": 25,
+   "icones": [
+    "powerbutton",
+    "socket",
+    "desktop",
+    "pci",
+    "powercable",
+    "underscore",
+    "microchip",
+    "boolean"
+   ],
+   "composition": {
+    "D": 3,
+    "I": 1,
+    "A": 4
+   }
+  },
+  {
+   "carte": 40,
+   "icones": [
+    "ram",
+    "keyboard",
+    "capacitor",
+    "pci",
+    "settings",
+    "cursor",
+    "datacentre",
+    "resistor"
+   ],
+   "composition": {
+    "D": 3,
+    "I": 1,
+    "A": 4
+   }
+  },
+  {
+   "carte": 1,
+   "icones": [
+    "tablet",
+    "hdd",
+    "capacitor",
+    "ethcable",
+    "flash",
+    "numpad",
+    "microchip",
+    "smps"
+   ],
+   "composition": {
+    "D": 1,
+    "I": 4,
+    "A": 3
+   }
+  },
+  {
+   "carte": 28,
+   "icones": [
+    "tower",
+    "keyboard",
+    "array",
+    "inductor",
+    "usbmicro",
+    "numpad",
+    "usbc",
+    "boolean"
+   ],
+   "composition": {
+    "D": 1,
+    "I": 4,
+    "A": 3
+   }
+  },
+  {
+   "carte": 31,
+   "icones": [
+    "algorithm",
+    "socket",
+    "debug",
+    "ethcable",
+    "usbmicro",
+    "cursor",
+    "bluelight",
+    "ssd"
+   ],
+   "composition": {
+    "D": 1,
+    "I": 4,
+    "A": 3
+   }
+  },
+  {
+   "carte": 42,
+   "icones": [
+    "tower",
+    "stylus",
+    "desktop",
+    "ethcable",
+    "reboot",
+    "motherboard",
+    "saas",
+    "resistor"
+   ],
+   "composition": {
+    "D": 1,
+    "I": 4,
+    "A": 3
+   }
+  },
+  {
+   "carte": 52,
+   "icones": [
+    "capacitor",
+    "ethport",
+    "desktop",
+    "debug",
+    "uppercase",
+    "array",
+    "gpu",
+    "technician"
+   ],
+   "composition": {
+    "D": 1,
+    "I": 4,
+    "A": 3
+   }
+  },
+  {
+   "carte": 23,
+   "icones": [
+    "fan",
+    "stylus",
+    "capacitor",
+    "dotcom",
+    "heatsink",
+    "laptop",
+    "bluelight",
+    "boolean"
+   ],
+   "composition": {
+    "D": 2,
+    "I": 2,
+    "A": 4
+   }
+  },
+  {
+   "carte": 24,
+   "icones": [
+    "algorithm",
+    "headset",
+    "ethport",
+    "enter",
+    "flash",
+    "motherboard",
+    "datacentre",
+    "boolean"
+   ],
+   "composition": {
+    "D": 2,
+    "I": 2,
+    "A": 4
+   }
+  },
+  {
+   "carte": 26,
+   "icones": [
+    "ram",
+    "hdd",
+    "debug",
+    "mainframe",
+    "delete",
+    "folder",
+    "saas",
+    "boolean"
+   ],
+   "composition": {
+    "D": 2,
+    "I": 2,
+    "A": 4
+   }
+  },
+  {
+   "carte": 33,
+   "icones": [
+    "ram",
+    "plug",
+    "array",
+    "monitor",
+    "heatsink",
+    "motherboard",
+    "microchip",
+    "ssd"
+   ],
+   "composition": {
+    "D": 2,
+    "I": 2,
+    "A": 4
+   }
+  },
+  {
+   "carte": 10,
+   "icones": [
+    "algorithm",
+    "social",
+    "uppercase",
+    "pci",
+    "heatsink",
+    "numpad",
+    "saas",
+    "lowercase"
+   ],
+   "composition": {
+    "D": 1,
+    "I": 3,
+    "A": 4
+   }
+  },
+  {
+   "carte": 57,
+   "icones": [
+    "smps",
+    "lowercase",
+    "rightclick",
+    "boolean",
+    "ssd",
+    "resistor",
+    "hyphen",
+    "technician"
+   ],
+   "composition": {
+    "D": 1,
+    "I": 3,
+    "A": 4
+   }
+  },
+  {
+   "carte": 7,
+   "icones": [
+    "tower",
+    "socket",
+    "gpu",
+    "mainframe",
+    "heatsink",
+    "cpu",
+    "datacentre",
+    "smps"
+   ],
+   "composition": {
+    "D": 0,
+    "I": 4,
+    "A": 4
+   }
+  },
+  {
+   "carte": 44,
+   "icones": [
+    "fan",
+    "hdd",
+    "gpu",
+    "pci",
+    "usbmicro",
+    "motherboard",
+    "transistor",
+    "hyphen"
+   ],
+   "composition": {
+    "D": 0,
+    "I": 4,
+    "A": 4
+   }
+  },
+  {
+   "carte": 45,
+   "icones": [
+    "algorithm",
+    "plug",
+    "capacitor",
+    "mainframe",
+    "reboot",
+    "underscore",
+    "usbc",
+    "hyphen"
+   ],
+   "composition": {
+    "D": 1,
+    "I": 2,
+    "A": 5
+   }
+  },
+  {
+   "carte": 56,
+   "icones": [
+    "microchip",
+    "saas",
+    "transistor",
+    "usbc",
+    "copypaste",
+    "bluelight",
+    "datacentre",
+    "technician"
+   ],
+   "composition": {
+    "D": 1,
+    "I": 2,
+    "A": 5
+   }
+  },
+  {
+   "carte": 36,
+   "icones": [
+    "tablet",
+    "headset",
+    "debug",
+    "inductor",
+    "heatsink",
+    "underscore",
+    "transistor",
+    "resistor"
+   ],
+   "composition": {
+    "D": 2,
+    "I": 0,
+    "A": 6
+   }
+  }
+ ]
+}
