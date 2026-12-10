@@ -33,6 +33,23 @@ Gestion-de-projet/
 └── README.md                         # Documentation du projet
 ```
 
+### Sur la branche `T08-deroulement-partie` (jeu complet, prêt à fusionner)
+```text
+Gestion-de-projet/
+├── index.html                  # Accueil, plateau 3 cartes, fin de partie
+├── css/style.css               # Design blanc épuré (téléphone et ordinateur)
+├── js/
+│   ├── reglages.js             # Réglages modifiables : niveaux, manches, chrono, pénalité, propositions
+│   ├── donnees.js              # GÉNÉRÉ : 57 mots reliés aux icônes + 3 paquets de 13 cartes
+│   └── app.js                  # Déroulement du jeu
+├── outils/generer_donnees.py   # Génère js/donnees.js depuis data/, cartes/ et icones/ (avec vérifications)
+├── data/                       # Vocabulaire IT Hardware (T03)
+├── cartes/                     # Paquets Dobble (T05)
+└── icones/                     # 57 icônes (T04)
+```
+
+Déroulement d'une partie : accueil (pseudos temporaires, niveau, 5/10/15 manches) → manches de **15 s** où chaque joueur choisit le bon mot parmi **5 propositions** (une erreur bloque **2 s**) → fin avec le gagnant, le récapitulatif des manches, « Revanche » ou « Changer de joueurs ». Tous les réglages sont dans `js/reglages.js`.
+
 ### Sur les branches fonctionnelles en cours d'intégration
 - **`T03-vocabulaire-anglais`** (`data/`) :
   - `vocabulaire_it_hardware.csv` : base de données 4 colonnes (`Mot (FR)`, `Traduction (EN)`, `Libellé complet`, `Niveau`).
@@ -62,8 +79,13 @@ Les **57 termes** proviennent directement du support de cours d'anglais B1 (coqu
 ```bash
 git clone https://github.com/yannyl06/Gestion-de-projet.git
 cd Gestion-de-projet
-git checkout T07-propositions-mots
+git checkout T08-deroulement-partie
 # Ouvrir ensuite index.html directement dans votre navigateur
+```
+
+Après une modification de `data/`, `cartes/` ou `icones/`, régénérer les données du jeu :
+```bash
+python outils/generer_donnees.py
 ```
 
 ### 2. Régénérer ou visualiser les paquets Dobble (Python)
@@ -92,8 +114,8 @@ Le suivi est réalisé sur **Trello** sur **3 sprints** :
 - [x] **T04 / T05** — Création des 57 icônes harmonisées (`icones/`) et génération mathématique des paquets Dobble (`cartes/`)
 - [x] **T06** — Affichage du plateau de 3 cartes Dobble responsive
 - [x] **T07** — 5 boutons CTA de propositions de mots sous les cartes et validation du point
-- [ ] **T08 / T09** — Fusion des branches dans `main`, écran d'accueil, règles rapides et liaison des 57 icônes
-- [ ] **T10** — Sélecteur de niveau (`Débutant` / `Intermédiaire` / `Avancé`) branché sur les paquets `cartes/`
+- [x] **T08 / T09** — Déroulement d'une partie (accueil, chrono 15 s, pénalité, fin, revanche), règles rapides et liaison des 57 icônes *(branche `T08-deroulement-partie`, pull request en revue)*
+- [x] **T10** — Sélecteur de niveau (`Débutant` / `Intermédiaire` / `Avancé`) branché sur les paquets `cartes/` *(même pull request, à valider)*
 - [ ] **T12** — Tests utilisateurs avec des étudiants B1 sur téléphone
 - [ ] **T13** — Corrections prioritaires, déploiement en ligne (GitHub Pages) et soutenance finale
 

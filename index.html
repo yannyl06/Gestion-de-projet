@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dobble IT English</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===== Accueil : pseudos, niveau, nombre de manches ===== -->
+  <section id="accueil" class="accueil" aria-labelledby="titre-accueil">
+    <div class="marque">
+      <svg viewBox="0 0 44 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="#f97316" stroke-width="2.4"/>
+        <circle cx="22" cy="12" r="9" fill="none" stroke="#10b981" stroke-width="2.4"/>
+        <circle cx="32" cy="12" r="9" fill="none" stroke="#3b82f6" stroke-width="2.4"/>
+      </svg>
+      <span>Dobble IT English</span>
+      <span class="etiquette">B1</span>
+    </div>
+
+    <h1 id="titre-accueil">Trouve le point commun</h1>
+    <p class="sous-titre">Révise le vocabulaire informatique en anglais, à deux sur le même écran.</p>
+
+    <form id="form-accueil" class="reglages" autocomplete="off">
+      <div class="pseudos">
+        <div class="champ">
+          <label for="pseudo-j1"><span class="point j1" aria-hidden="true"></span>Joueur 1</label>
+          <input id="pseudo-j1" type="text" placeholder="Pseudo (facultatif)" spellcheck="false">
+        </div>
+        <div class="champ">
+          <label for="pseudo-j2"><span class="point j2" aria-hidden="true"></span>Joueur 2</label>
+          <input id="pseudo-j2" type="text" placeholder="Pseudo (facultatif)" spellcheck="false">
+        </div>
+      </div>
+
+      <fieldset class="choix">
+        <legend>Niveau</legend>
+        <div class="segments segments-3" id="segments-niveau"></div>
+      </fieldset>
+
+      <fieldset class="choix">
+        <legend>Nombre de manches</legend>
+        <div class="segments segments-3" id="segments-manches"></div>
+      </fieldset>
+
+      <ol class="regles">
+        <li>Trouve l'icône que ta carte partage avec la carte du milieu.</li>
+        <li>Choisis son nom anglais parmi <strong id="regle-propositions">5 propositions</strong> : le plus rapide marque le point.</li>
+        <li>Une erreur te bloque <strong id="regle-penalite">2 secondes</strong>. Une manche dure <strong id="regle-duree">15 secondes</strong> au plus.</li>
+      </ol>
+
+      <button class="bouton principal large" type="submit">Jouer</button>
+      <p class="note">Aucune donnée enregistrée : les pseudos disparaissent quand on ferme la page.</p>
+    </form>
+  </section>
+
+  <!-- ===== Partie ===== -->
+  <div class="jeu" id="jeu" hidden>
+    <header class="barre">
+      <span class="manche"><span class="manche-mot">Manche </span><strong id="manche">1/10</strong></span>
+      <div class="scores" aria-live="polite">
+        <span class="score"><span class="point j1" aria-hidden="true"></span><span id="nom-score-j1">Joueur 1</span><strong id="score-j1">0</strong></span>
+        <span class="score"><span class="point j2" aria-hidden="true"></span><span id="nom-score-j2">Joueur 2</span><strong id="score-j2">0</strong></span>
+      </div>
+      <button id="quitter" class="bouton discret" type="button">Quitter</button>
+    </header>
+
+    <div class="chrono" role="timer" aria-label="Temps restant dans la manche">
+      <div class="chrono-piste"><div class="chrono-barre" id="chrono-barre"></div></div>
+      <span class="chrono-texte" id="chrono-texte">15 s</span>
+    </div>
+
+    <section id="problemes" class="problemes" role="alert" hidden>
+      <p>À corriger dans les données :</p>
+      <ul></ul>
+    </section>
+
+    <main class="plateau">
+      <section class="zone zone-milieu" aria-labelledby="titre-milieu">
+        <h2 id="titre-milieu">Carte du milieu</h2>
+        <div class="carte carte-milieu" id="carte-milieu"></div>
+      </section>
+
+      <section class="zone zone-j1" aria-labelledby="titre-j1">
+        <h2 id="titre-j1"><span class="point j1" aria-hidden="true"></span><span id="nom-j1">Joueur 1</span></h2>
+        <div class="carte carte-j1" id="carte-j1"></div>
+        <div class="propositions" id="propositions-j1" role="group" aria-label="Propositions du joueur 1"></div>
+        <p class="retour" id="retour-j1" aria-live="polite"></p>
+      </section>
+
+      <section class="zone zone-j2" aria-labelledby="titre-j2">
+        <h2 id="titre-j2"><span class="point j2" aria-hidden="true"></span><span id="nom-j2">Joueur 2</span></h2>
+        <div class="carte carte-j2" id="carte-j2"></div>
+        <div class="propositions" id="propositions-j2" role="group" aria-label="Propositions du joueur 2"></div>
+        <p class="retour" id="retour-j2" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer class="pied">
+      <p class="message" id="message" aria-live="polite"></p>
+      <button id="suivante" class="bouton principal" type="button" hidden>Manche suivante</button>
+    </footer>
+  </div>
+
+  <!-- ===== Fin de partie ===== -->
+  <section id="fin" class="fin" role="dialog" aria-modal="true" aria-labelledby="titre-fin" hidden>
+    <div class="fin-feuille">
+      <p class="fin-sur">Partie terminée</p>
+      <h2 id="titre-fin"></h2>
+      <p id="resultat" class="fin-resultat"></p>
+      <ol id="recap" class="recap" aria-label="Récapitulatif des manches"></ol>
+      <div class="fin-boutons">
+        <button id="revanche" class="bouton principal" type="button">Revanche</button>
+        <button id="changer" class="bouton secondaire" type="button">Changer de joueurs</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/donnees.js"></script>
+  <script src="js/reglages.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
